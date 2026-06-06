@@ -1,0 +1,19 @@
+{
+  "name": "vibe-soul",
+  "version": "1.0.0",
+  "description": "Exploring the essence and character of our digital ecosystem",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "jest",
+    "docs": "docsify serve docs/"
+  },
+  "keywords": ["vibe", "soul", "digital", "essence", "character", "personality"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "nodemon": "^3.0.0",
+    "jest": "^29.0.0"
+  }
+}

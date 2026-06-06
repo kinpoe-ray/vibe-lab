@@ -1,0 +1,17 @@
+{
+  "name": "vibe-dream",
+  "version": "1.0.0",
+  "description": "Exploring the dream-like aspects of digital experiences and creative possibilities",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dream": "node src/dream-generator.js",
+    "test": "jest"
+  },
+  "keywords": ["dream", "vision", "imagination", "possibility", "inspiration", "future"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "jest": "^29.0.0"
+  }
+}

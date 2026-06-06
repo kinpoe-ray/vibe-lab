@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vibe Idea - Design System</title>
+  <!-- Cache buster: v8.0 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      /* Primary colors */
+      --primary: #4f46e5;
+      --primary-light: #818cf8;
+      --primary-dark: #4338ca;
+      --secondary: #f9fafb;
+      --accent: #ec4899;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --destructive: #ef4444;
+      --muted: #6b7280;
+      --background: #ffffff;
+      --foreground: #111827;
+      
+      /* Grayscale */
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-300: #d1d5db;
+      --gray-400: #9ca3af;
+      --gray-500: #6b7280;
+      --gray-600: #4b5563;
+      --gray-700: #374151;
+      --gray-800: #1f2937;
+      --gray-900: #111827;
+      
+      /* Radius values */
+      --radius-sm: 16px;
+      --radius-md: 20px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+      --radius-full: 9999px;
+      
+      /* Transitions */
+      --transition: all 0.2s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, 
+        color-mix(in srgb, var(--primary) 10%, var(--gray-100)) 0%, 
+        color-mix(in srgb, var(--primary) 5%, var(--gray-50)) 50%, 
+        color-mix(in srgb, var(--primary) 2%, var(--gray-100)) 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+      color: var(--foreground);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+    }
+
+    .header p {
+      color: var(--gray-600);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .section {
+      background: linear-gradient(
+        145deg, 
+        color-mix(in srgb, white 98%, var(--primary)) 0%, 
+        color-mix(in srgb, white 95%, var(--primary)) 50%, 
+        color-mix(in srgb, white 90%, var(--primary)) 100%
+      );
+      border-radius: var(--radius-lg);
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--primary) 35%, transparent), 
+                  inset 0 1px 0 rgba(255,255,255,0.2), 
+                  inset 0 -1px 0 rgba(0,0,0,0.1);
+      padding: 32px;
+      margin-bottom: 32px;
+      position: relative;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      color: var(--gray-800);
+    }
+
+    .component-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    /* BUTTON STYLES */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-radius: var(--radius-md);
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+      outline: none;
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: scale(1.02);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-default {
+      background: linear-gradient(135deg, var(--primary) 0%, color-mix(in srgb, var(--primary) 85%, black) 50%, color-mix(in srgb, var(--primary) 70%, black) 100%);
+      color: white;
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--primary) 35%, transparent), 
+                  inset 0 1px 0 rgba(255,255,255,0.2), 
+                  inset 0 -1px 0 rgba(0,0,0,0.1);
+    }
+
+    .btn-default:hover:not(:disabled) {
+      box-shadow: 0 6px 20px color-mix(in srgb, var(--primary) 45%, transparent), 
+                  inset 0 1px 0 rgba(255,255,255,0.25), 
+                  inset 0 -1px 0 rgba(0,0,0,0.15);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, color-mix(in srgb, var(--primary) 85%, black) 50%, color-mix(in srgb, var(--primary) 70%, black) 100%);
+      color: white;
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--primary) 35%, transparent), 
+                  inset 0 1px 0 rgba(255,255,255,0.2), 
+                  inset 0 -1px 0 rgba(0,0,0,0.1);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: 0 6px 20px color-mix(in srgb, var(--primary) 45%, transparent), 
+                  inset 0 1px 0 rgba(255,255,255,0.25), 
+                  inset 0 -1px 0 rgba(0,0,0,0.15);
+    }
+
+    .btn-destructive {
+      background: linear-gradient(135deg, var(--destructive) 0%, color-mix(in srgb, var(--destructive) 85%, black) 50%, color-mix(in srgb, var(--destructive) 70%, black) 100%);
+      color: white;
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--destructive) 35%, transparent), 
+                  inset 0 1px 0 rgba(255,255,255,0.2), 
+                  inset 0 -1px 0 rgba(0,0,0,0.1);
+    }
+
+    .btn-destructive:hover:not(:disabled) {
+      box-shadow: 0 6px 20px color-mix(in srgb, var(--destructive) 45%, transparent), 
+                  inset 0 1px 0 rgba(255,255,255,0.25), 
+                  inset 0 -1px 0 rgba(0,0,0,0.15);
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 85%, black) 50%, color-mix(in srgb, var(--accent) 70%, black) 100%);
+      color: white;
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 35%, transparent), 
+                  inset 0 1px 0 rgba(255,255,255,0.2), 
+                  inset 0 -1px 0 rgba(0,0,0,0.1);
+    }
+
+    .btn-accent:hover:not(:disabled) {
+      box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 45%, transparent), 
+                  inset 0 1px 0 rgba(255,255,255,0.25), 
+                  inset 0 -1px 0 rgba(0,0,0,0.15);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, var(--secondary) 0%, color-mix(in srgb, var(--secondary) 90%, black) 50%, color-mix(in srgb, var(--secondary) 80%, black) 100%);
+      color: var(--gray-800);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15), 
+                  inset 0 1px 0 rgba(255,255,255,0.1), 
+                  inset 0 -1px 0 rgba(0,0,0,0.05);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2), 
+                  inset 0 1px 0 rgba(255,255,255,0.15), 
+                  inset 0 -1px 0 rgba(0,0,0,0.08);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 50%, var(--gray-200));
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1), 
+                  inset 0 1px 0 rgba(255,255,255,0.05);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15), 
+                  inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      box-shadow: none;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--primary) 10%, transparent);
+      box-shadow: none;
+    }
+
+    .btn-link {
+      background: transparent;
+      color: var(--primary);
+      text-decoration: underline;
+      box-shadow: none;
+    }
+
+    .btn-link:hover:not(:disabled) {
+      color: var(--primary-dark);
+      box-shadow: none;
+    }
+
+    .btn-sm {
+      height: 32px;
+      padding: 0 16px;
+      font-size: 0.75rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-default-size {
+      height: 36px;
+      padding: 0 20px;
+      font-size: 0.875rem;
+      border-radius: var(--radius-md);
+    }
+
+    .btn-md {
+      height: 40px;
+      padding: 0 24px;
+      font-size: 0.9375rem;
+      border-radius: var(--radius-md);
+    }
+
+    .btn-lg {
+      height: 48px;
+      padding: 0 40px;
+      font-size: 1rem;
+      border-radius: var(--radius-lg);
+    }
+
+    .btn-xl {
+      height: 56px;
+      padding: 0 48px;
+      font-size: 1.125rem;
+      border-radius: var(--radius-xl);
+    }
+
+    .btn-icon {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: var(--radius-md);
+    }
+
+    /* CARD COMPONENTS */
+    .card {
+      background: linear-gradient(135deg, white 0%, color-mix(in srgb, white 95%, var(--gray-100)) 100%);
+      border-radius: var(--radius-md);
+      box-shadow: 0 4px 12px color-mix(in srgb, black 8%, transparent), 
+                  inset 0 1px 0 rgba(255,255,255,0.2);
+      border: 1px solid color-mix(in srgb, var(--gray-200) 80%, white);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      box-shadow: 0 6px 20px color-mix(in srgb, var(--primary) 45%, transparent), 
+                  inset 0 1px 0 rgba(255,255,255,0.25), 
+                  inset 0 -1px 0 rgba(0,0,0,0.15);
+      transform: translateY(-2px);
+    }
+
+    .card-raised {
+      background: linear-gradient(135deg, white 0%, color-mix(in srgb, white 90%, var(--gray-50)) 100%);
+      border-radius: var(--radius-md);
+      box-shadow: 0 6px 16px color-mix(in srgb, black 12%, transparent), 
+                  inset 0 1px 0 rgba(255,255,255,0.25);
+      border: 1px solid color-mix(in srgb, var(--gray-200) 70%, white);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .card-raised:hover {
+      box-shadow: 0 8px 24px color-mix(in srgb, var(--primary) 50%, transparent), 
+                  inset 0 1px 0 rgba(255,255,255,0.3), 
+                  inset 0 -1px 0 rgba(0,0,0,0.2);
+      transform: translateY(-3px);
+    }
+
+    .card-sunken {
+      background: linear-gradient(135deg, color-mix(in srgb, white 95%, var(--gray-100)) 0%, color-mix(in srgb, white 90%, var(--gray-200)) 100%);
+      border-radius: var(--radius-md);
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.1), 
+                  0 1px 2px rgba(0,0,0,0.05);
+      border: 1px solid color-mix(in srgb, var(--gray-300) 80%, white);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .card-sunken:hover {
+      box-shadow: inset 0 3px 6px rgba(0,0,0,0.15), 
+                  0 2px 4px rgba(0,0,0,0.1);
+      transform: translateY(-1px);
+    }
+
+    .card-header {
+      padding: 24px 24px 16px 24px;
+      border-bottom: 1px solid color-mix(in srgb, var(--gray-200) 80%, white);
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--gray-900);
+      margin: 0;
+    }
+
+    .card-description {
+      font-size: 0.875rem;
+      color: var(--gray-600);
+      margin: 4px 0 0 0;
+    }
+
+    .card-content {
+      padding: 24px;
+    }
+
+    .card-footer {
+      padding: 16px 24px 24px 24px;
+      border-top: 1px solid color-mix(in srgb, var(--gray-200) 80%, white);
+    }
+
+    /* INPUT COMPONENTS */
+    .input {
+      background: linear-gradient(135deg, var(--gray-50) 0%, white 100%);
+      border: 1px solid color-mix(in srgb, var(--gray-300) 80%, white);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      font-size: 0.875rem;
+      outline: none;
+      transition: var(--transition);
+      box-shadow: inset 0 2px 4px color-mix(in srgb, black 3%, transparent);
+    }
+
+    .input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 20%, transparent), 
+                  inset 0 2px 4px color-mix(in srgb, black 5%, transparent);
+      background: white;
+    }
+
+    .input:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .input-sunken {
+      background: linear-gradient(135deg, color-mix(in srgb, white 95%, var(--gray-100)) 0%, color-mix(in srgb, white 90%, var(--gray-200)) 100%);
+      border: 1px solid color-mix(in srgb, var(--gray-300) 80%, white);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      font-size: 0.875rem;
+      outline: none;
+      transition: var(--transition);
+      box-shadow: inset 0 3px 6px rgba(0,0,0,0.1), 
+                  inset 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    .input-sunken:focus {
+      border-color: var(--primary);
+      box-shadow: inset 0 4px 8px rgba(0,0,0,0.15), 
+                  0 0 0 3px color-mix(in srgb, var(--primary) 20%, transparent);
+      background: color-mix(in srgb, white 98%, var(--primary));
+    }
+
+    /* BADGE COMPONENTS */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      border-radius: var(--radius-full);
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .badge-default {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      box-shadow: 0 2px 4px color-mix(in srgb, var(--primary) 30%, transparent);
+    }
+
+    .badge-secondary {
+      background: linear-gradient(135deg, var(--secondary) 0%, color-mix(in srgb, var(--secondary) 80%, black) 100%);
+      color: var(--gray-700);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+
+    .badge-destructive {
+      background: linear-gradient(135deg, var(--destructive) 0%, color-mix(in srgb, var(--destructive) 80%, black) 100%);
+      color: white;
+      box-shadow: 0 2px 4px color-mix(in srgb, var(--destructive) 30%, transparent);
+    }
+
+    .badge-success {
+      background: linear-gradient(135deg, var(--success) 0%, color-mix(in srgb, var(--success) 80%, black) 100%);
+      color: white;
+      box-shadow: 0 2px 4px color-mix(in srgb, var(--success) 30%, transparent);
+    }
+
+    .badge-warning {
+      background: linear-gradient(135deg, var(--warning) 0%, color-mix(in srgb, var(--warning) 80%, black) 100%);
+      color: var(--gray-900);
+      box-shadow: 0 2px 4px color-mix(in srgb, var(--warning) 30%, transparent);
+    }
+
+    .badge-accent {
+      background: linear-gradient(135deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 80%, black) 100%);
+      color: white;
+      box-shadow: 0 2px 4px color-mix(in srgb, var(--accent) 30%, transparent);
+    }
+
+    /* COMPONENT DEMO STYLES */
+    .component-demo {
+      background: white;
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: 0 2px 8px color-mix(in srgb, black 10%, transparent), 
+                  inset 0 1px 0 rgba(255,255,255,0.1);
+      margin-bottom: 16px;
+    }
+
+    .demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+
+    .demo-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .demo-label {
+      font-size: 0.75rem;
+      color: var(--gray-600);
+      text-align: center;
+    }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--gray-600);
+      font-size: 0.875rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .section {
+        padding: 24px 16px;
+      }
+      
+      .component-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .header h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Vibe Idea Design System</h1>
+      <p>Micro-realistic design components with gradient backgrounds, layered shadows, and enhanced interactivity</p>
+    </div>
+
+    <!-- BUTTONS SECTION -->
+    <div class="section">
+      <h2 class="section-title">Buttons</h2>
+      <div class="component-grid">
+        <div class="component-demo">
+          <h3>Button Variants</h3>
+          <div class="demo-row">
+            <div class="demo-item">
+              <button class="btn btn-default btn-default-size">Default</button>
+              <span class="demo-label">Default</span>
+            </div>
+            <div class="demo-item">
+              <button class="btn btn-primary btn-default-size">Primary</button>
+              <span class="demo-label">Primary</span>
+            </div>
+            <div class="demo-item">
+              <button class="btn btn-destructive btn-default-size">Destructive</button>
+              <span class="demo-label">Destructive</span>
+            </div>
+          </div>
+          <div class="demo-row">
+            <div class="demo-item">
+              <button class="btn btn-accent btn-default-size">Accent</button>
+              <span class="demo-label">Accent</span>
+            </div>
+            <div class="demo-item">
+              <button class="btn btn-secondary btn-default-size">Secondary</button>
+              <span class="demo-label">Secondary</span>
+            </div>
+            <div class="demo-item">
+              <button class="btn btn-outline btn-default-size">Outline</button>
+              <span class="demo-label">Outline</span>
+            </div>
+          </div>
+          <div class="demo-row">
+            <div class="demo-item">
+              <button class="btn btn-ghost btn-default-size">Ghost</button>
+              <span class="demo-label">Ghost</span>
+            </div>
+            <div class="demo-item">
+              <button class="btn btn-link btn-default-size">Link</button>
+              <span class="demo-label">Link</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="component-demo">
+          <h3>Button Sizes</h3>
+          <div class="demo-row">
+            <div class="demo-item">
+              <button class="btn btn-primary btn-sm">Small</button>
+              <span class="demo-label">SM (32px)</span>
+            </div>
+            <div class="demo-item">
+              <button class="btn btn-primary btn-default-size">Default</button>
+              <span class="demo-label">Default (36px)</span>
+            </div>
+            <div class="demo-item">
+              <button class="btn btn-primary btn-md">Medium</button>
+              <span class="demo-label">MD (40px)</span>
+            </div>
+          </div>
+          <div class="demo-row">
+            <div class="demo-item">
+              <button class="btn btn-primary btn-lg">Large</button>
+              <span class="demo-label">LG (48px)</span>
+            </div>
+            <div class="demo-item">
+              <button class="btn btn-primary btn-xl">Extra Large</button>
+              <span class="demo-label">XL (56px)</span>
+            </div>
+            <div class="demo-item">
+              <button class="btn btn-primary btn-icon">
+                <i class="fas fa-cog"></i>
+              </button>
+              <span class="demo-label">Icon (40px)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARDS SECTION -->
+    <div class="section">
+      <h2 class="section-title">Cards</h2>
+      <div class="component-grid">
+        <div class="component-demo">
+          <h3>Standard Card</h3>
+          <div class="card" style="width: 100%; max-width: 300px;">
+            <div class="card-header">
+              <h3 class="card-title">Card Title</h3>
+              <p class="card-description">This is a standard card component</p>
+            </div>
+            <div class="card-content">
+              <p>Card content goes here. This demonstrates the micro-realistic design with gradient backgrounds and layered shadows.</p>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-primary btn-sm">Action</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="component-demo">
+          <h3>Raised Card</h3>
+          <div class="card-raised" style="width: 100%; max-width: 300px;">
+            <div class="card-header">
+              <h3 class="card-title">Raised Card</h3>
+              <p class="card-description">Elevated with stronger shadows</p>
+            </div>
+            <div class="card-content">
+              <p>This card uses outer projection for a more prominent appearance, perfect for featured content or important sections.</p>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-primary btn-sm">Learn More</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="component-demo">
+          <h3>Sunken Card</h3>
+          <div class="card-sunken" style="width: 100%; max-width: 300px;">
+            <div class="card-header">
+              <h3 class="card-title">Sunken Card</h3>
+              <p class="card-description">Inset shadows for depth</p>
+            </div>
+            <div class="card-content">
+              <p>This card uses inset shadows to create an embedded appearance, ideal for grouped content or form sections.</p>
+            </div>
+            <div class="card-footer">
+              <button class="btn btn-secondary btn-sm">Details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INPUTS SECTION -->
+    <div class="section">
+      <h2 class="section-title">Inputs</h2>
+      <div class="component-grid">
+        <div class="component-demo">
+          <h3>Standard Input</h3>
+          <div style="width: 100%; max-width: 300px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--gray-700);">Standard Input</label>
+            <input type="text" class="input" placeholder="Enter text here..." />
+          </div>
+          <div style="margin-top: 16px; width: 100%; max-width: 300px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--gray-700);">With Icon</label>
+            <div style="display: flex; align-items: center;">
+              <i class="fas fa-search" style="margin-left: 12px; margin-right: 8px; color: var(--gray-500);"></i>
+              <input type="text" class="input" placeholder="Search..." style="flex: 1;" />
+            </div>
+          </div>
+        </div>
+
+        <div class="component-demo">
+          <h3>Sunken Input</h3>
+          <div style="width: 100%; max-width: 300px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--gray-700);">Sunken Input</label>
+            <input type="text" class="input-sunken" placeholder="Inset shadow effect..." />
+          </div>
+          <div style="margin-top: 16px; width: 100%; max-width: 300px;">
+            <label style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--gray-700);">Password</label>
+            <div style="display: flex; align-items: center;">
+              <i class="fas fa-lock" style="margin-left: 12px; margin-right: 8px; color: var(--gray-500);"></i>
+              <input type="password" class="input-sunken" placeholder="Enter password..." style="flex: 1;" />
+              <i class="fas fa-eye" style="margin-right: 12px; margin-left: 8px; color: var(--gray-500); cursor: pointer;"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BADGES SECTION -->
+    <div class="section">
+      <h2 class="section-title">Badges</h2>
+      <div class="component-grid">
+        <div class="component-demo">
+          <h3>Badge Variants</h3>
+          <div class="demo-row">
+            <div class="demo-item">
+              <span class="badge badge-default">Default</span>
+              <span class="demo-label">Primary</span>
+            </div>
+            <div class="demo-item">
+              <span class="badge badge-secondary">Secondary</span>
+              <span class="demo-label">Secondary</span>
+            </div>
+            <div class="demo-item">
+              <span class="badge badge-destructive">Destructive</span>
+              <span class="demo-label">Destructive</span>
+            </div>
+          </div>
+          <div class="demo-row">
+            <div class="demo-item">
+              <span class="badge badge-success">Success</span>
+              <span class="demo-label">Success</span>
+            </div>
+            <div class="demo-item">
+              <span class="badge badge-warning">Warning</span>
+              <span class="demo-label">Warning</span>
+            </div>
+            <div class="demo-item">
+              <span class="badge badge-accent">Accent</span>
+              <span class="demo-label">Accent</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="component-demo">
+          <h3>Badge Usage Examples</h3>
+          <div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="badge badge-success">New</span>
+              <span>Feature Update</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="badge badge-warning">Beta</span>
+              <span>Experimental Feature</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="badge badge-destructive">Hot</span>
+              <span>Trending Now</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="badge badge-accent">Pro</span>
+              <span>Premium Content</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="badge badge-secondary">Info</span>
+              <span>Informational</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMBINED COMPONENTS SECTION -->
+    <div class="section">
+      <h2 class="section-title">Combined Components</h2>
+      <div class="component-grid">
+        <div class="component-demo">
+          <h3>Card with Form Elements</h3>
+          <div class="card-raised" style="width: 100%; max-width: 400px;">
+            <div class="card-header">
+              <h3 class="card-title">Contact Form</h3>
+              <p class="card-description">Example with multiple components</p>
+            </div>
+            <div class="card-content">
+              <div style="display: flex; flex-direction: column; gap: 16px;">
+                <div>
+                  <label style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--gray-700);">Name</label>
+                  <input type="text" class="input-sunken" placeholder="Enter your name" />
+                </div>
+                <div>
+                  <label style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--gray-700);">Email</label>
+                  <input type="email" class="input-sunken" placeholder="Enter your email" />
+                </div>
+                <div>
+                  <label style="display: block; margin-bottom: 8px; font-weight: 500; color: var(--gray-700);">Subject</label>
+                  <div style="display: flex; gap: 8px; align-items: center;">
+                    <input type="text" class="input" placeholder="Choose subject" style="flex: 1;" />
+                    <span class="badge badge-primary">Required</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div style="display: flex; gap: 12px;">
+                <button class="btn btn-secondary btn-default-size">Cancel</button>
+                <button class="btn btn-primary btn-default-size">Submit</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="component-demo">
+          <h3>Interactive Component Demo</h3>
+          <div class="card" style="width: 100%; max-width: 400px;">
+            <div class="card-header">
+              <h3 class="card-title">Task Manager</h3>
+              <p class="card-description">Example with various interactive elements</p>
+            </div>
+            <div class="card-content">
+              <div style="display: flex; flex-direction: column; gap: 12px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: color-mix(in srgb, var(--primary) 5%, transparent); border-radius: var(--radius-sm);">
+                  <span>Complete project design</span>
+                  <div style="display: flex; gap: 8px; align-items: center;">
+                    <span class="badge badge-success">Done</span>
+                    <button class="btn btn-ghost btn-icon">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                  </div>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: color-mix(in srgb, var(--warning) 5%, transparent); border-radius: var(--radius-sm);">
+                  <span>Review user feedback</span>
+                  <div style="display: flex; gap: 8px; align-items: center;">
+                    <span class="badge badge-warning">Pending</span>
+                    <button class="btn btn-ghost btn-icon">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                  </div>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: color-mix(in srgb, var(--destructive) 5%, transparent); border-radius: var(--radius-sm);">
+                  <span>Fix critical bug</span>
+                  <div style="display: flex; gap: 8px; align-items: center;">
+                    <span class="badge badge-destructive">Urgent</span>
+                    <button class="btn btn-ghost btn-icon">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div style="display: flex; gap: 12px;">
+                <button class="btn btn-outline btn-default-size">
+                  <i class="fas fa-plus"></i> Add Task
+                </button>
+                <button class="btn btn-primary btn-default-size">
+                  <i class="fas fa-sync"></i> Refresh
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>Vibe Idea Design System • Micro-realistic components with gradient backgrounds and layered shadows</p>
+      <p>Using CSS variables + color-mix for dynamic color relationships</p>
+    </div>
+  </div>
+</body>
+</html>
